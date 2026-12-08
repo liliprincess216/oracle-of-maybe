@@ -1,0 +1,71 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>The Oracle of Maybe — Angel &amp; Devil</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+<svg class="figure-defs" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+  <defs>
+    <symbol id="figure-angel" viewBox="0 0 116 154">
+      <g fill="white" stroke="#111" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round">
+        <!-- The wing curls back behind the shoulder, with three tiers of long feathers. -->
+        <path d="M59 92C46 91 28 78 18 62 8 46 6 27 8 13 13 24 21 32 31 37 48 46 60 54 63 71L64 87Z"/>
+        <path fill="none" d="M10 23Q19 45 35 51M12 37Q22 56 38 61M17 53Q25 65 39 70M27 68Q33 76 44 80"/>
+        <path d="M57 94C39 100 23 92 12 81 24 83 30 80 37 76 43 72 49 72 55 77Z"/>
+        <path fill="none" d="M18 84Q33 88 43 80M30 91Q41 89 48 84"/>
+        <!-- Tilted halo and waved hair frame the inward-facing profile. -->
+        <ellipse cx="72" cy="18" rx="18" ry="4.8" transform="rotate(14 72 18)"/>
+        <path d="M53 60Q47 58 50 52 44 48 49 43 47 37 54 34 54 28 62 28 67 22 74 27 83 25 86 33L83 51 73 61 66 68Z"/>
+        <path fill="none" d="M54 44Q52 39 59 37M57 51Q54 46 61 43M62 33Q67 29 72 32"/>
+        <path d="M63 56Q69 54 68 46 75 44 78 36 81 40 86 41L86 46 91 51 86 53Q86 63 76 62L75 70 62 67Z"/>
+        <path fill="none" d="M79 46Q81 48 84 47M85 56L81 56"/>
+        <!-- A bell sleeve folds around the raised hands; the robe pools at the feet. -->
+        <path d="M63 62Q53 62 49 74C46 87 48 99 41 117Q37 132 25 140 31 145 41 142 46 148 55 144 62 149 76 144L86 143Q82 137 78 132L74 85Q80 76 74 65Z"/>
+        <path fill="none" d="M61 66Q66 74 75 68M55 94Q55 119 43 133M62 102Q61 122 55 139M70 108Q70 129 75 138"/>
+        <path d="M54 75Q45 92 53 97 64 103 77 88L84 76 75 70 66 82"/>
+        <path d="M73 73L80 62 82 57Q83 55 84 58L83 67 88 60Q90 59 89 63L86 72 79 80Z"/>
+        <path fill="none" d="M69 82L78 89M80 69L83 64M38 139Q42 135 45 134"/>
+      </g>
+    </symbol>
+    <symbol id="figure-devil" viewBox="0 0 116 154">
+      <g stroke-linecap="round" stroke-linejoin="round">
+        <!-- Swept horns, pointed chin, a bat wing and a hooked tail read in silhouette. -->
+        <g fill="#111" stroke="#111" stroke-width="2.1">
+          <path fill="none" stroke-width="4" d="M74 114C85 130 107 127 105 106 105 99 100 93 100 87"/>
+          <path d="M96 94 96 78 106 88 101 87Z"/>
+          <path d="M54 69C65 55 72 35 79 24 83 43 94 58 112 65 101 65 97 70 96 79 88 73 82 77 80 86 71 80 67 86 65 92Z"/>
+          <path d="M32 45C24 37 20 24 22 14 29 26 34 28 41 30 49 26 55 29 59 31 63 27 66 21 66 13 74 25 70 39 61 46L59 59 50 67 54 73 38 78 37 64 28 62 25 68 23 58 19 57 23 52 14 50 23 45 24 40Z"/>
+          <path d="M39 65Q49 66 54 67 66 77 66 87L77 111 82 126 75 124 79 135 65 128 66 135 52 130 41 134 42 124 31 127 36 117 37 99 35 81Z"/>
+          <path d="M45 124L44 138 31 142Q29 146 36 146L52 145 57 128M65 128 73 138 64 143Q61 147 66 147L84 144 85 140 76 127"/>
+          <path d="M47 75Q41 74 38 82L32 88 22 82 17 75 11 73 15 80 6 76 3 78 12 85 19 88 33 100Q37 101 41 96L52 86"/>
+        </g>
+        <g fill="none" stroke="white" stroke-width="1.7">
+          <path d="M24 26Q27 35 34 38M65 25Q64 32 59 36M25 43 39 40M25 46 33 45M24 55Q32 57 39 50M42 39 51 37 47 47"/>
+          <path d="M42 67Q48 70 54 68M51 79Q48 86 42 91M40 96Q35 103 31 99M22 85L17 82"/>
+          <path d="M61 73Q72 60 79 36 79 53 94 66M79 36Q76 60 80 73M47 105 43 120M55 107Q56 120 61 125M69 119 74 126"/>
+        </g>
+      </g>
+    </symbol>
+  </defs>
+</svg>
+<main aria-label="The Oracle of Maybe">
+  <section id="thread" aria-label="Conversation"></section>
+  <form id="composer">
+    <label class="sr-only" for="question">Your message</label>
+    <textarea id="question" rows="2" maxlength="700" placeholder="What’s on your mind?" required></textarea>
+    <div class="actions">
+      <button id="fresh" type="button">New conversation</button>
+      <button id="send" type="submit">Ask both <span aria-hidden="true">↗</span></button>
+    </div>
+    <p id="status" role="status"></p>
+    <small id="model-note">First use downloads about 1 GB for Qwen. Use a browser with WebGPU. Your conversation stays in this tab.</small>
+  </form>
+  <div id="preview" class="pair" aria-hidden="true">
+  </div>
+</main>
+<script src="app.js"></script>
+</body>
+</html>
