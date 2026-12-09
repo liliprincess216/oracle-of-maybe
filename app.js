@@ -89,7 +89,7 @@ async function submit(e){
   update();
   $('status').textContent=/[\u3400-\u9fff]/u.test(question)?'小天使和小恶魔正在想怎么回你…':'Angel and Devil are considering your message…';
   try{
-    const {converse}=await import('./browser-qwen.mjs');
+    const {converse}=await import('./browser-qwen.mjs?v=2');
     const data=await converse({
       question, opening:turns[0]?.user||'', history:recall(question),
       report:message=>{$('status').textContent=message;}
