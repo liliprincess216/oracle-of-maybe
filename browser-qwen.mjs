@@ -30,7 +30,7 @@ async function complete(engine,messages,grammar) {
 }
 
 const lineGrammar=String.raw`root ::= sentence (" " sentence)?
-sentence ::= [^{}\n\r.!?。！？]{1,145} [.!?。！？]`;
+sentence ::= [^{}\n\r.!?。！？]+ [.!?。！？]`;
 
 function transcript(history, opening, question) {
   const rows=[];
@@ -66,7 +66,7 @@ export async function converse({question,history=[],opening='',report=()=>{}}) {
     const rawFocus=await complete(model,[
       {role:'system',content:contextRequest},
       {role:'user',content:historyText+'\nLatest user message: '+question}
-    ],String.raw`root ::= [^\n\r]{1,240}`);
+    ],String.raw`root ::= [^\n\r]+`);
     focus=rawFocus.split('[end of text]')[0].trim()||question;
   }
   async function voice(role,peerLine){
